@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentriCam NVR | Remote Access</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark">SC</div>
+      <div>
+        <h1>SentriCam NVR</h1>
+        <p>Network Video Recorder</p>
+      </div>
+    </div>
+
+    <section class="login-copy">
+      <p class="eyebrow">Administrator Access</p>
+      <h2>Sign in to camera management</h2>
+      <p>Authorized personnel only.</p>
+    </section>
+
+    <form id="loginForm" class="login-form" autocomplete="off">
+      <label>
+        <span>Username</span>
+        <input id="username" name="username" type="text" placeholder="Enter username" autocomplete="username" required />
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required />
+      </label>
+
+      <div id="loginMessage" class="form-message" aria-live="polite"></div>
+
+      <button type="submit" class="primary-btn">Access Console</button>
+    </form>
+
+    <footer class="login-footer">
+      <span>Firmware 4.8.12</span>
+      <span>TLS Enabled</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

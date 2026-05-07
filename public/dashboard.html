@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentriCam NVR | Live View</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="dashboard-body">
+  <div id="authOverlay" class="auth-overlay">
+    <div class="loader"></div>
+    <p>Checking session...</p>
+  </div>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small-mark">SC</div>
+        <div>
+          <h2>SentriCam</h2>
+          <p>NVR Console</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="active" href="#">Live View</a>
+        <a href="#">Playback</a>
+        <a href="#">Alerts</a>
+        <a href="#">Storage</a>
+        <a href="#">Devices</a>
+        <a href="#">Settings</a>
+      </nav>
+
+      <div class="system-card">
+        <div><span class="dot online"></span>System Online</div>
+        <small>Last sync: <span id="syncTime">--:--:--</span></small>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Facility Monitoring</p>
+          <h1>Main Security Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="connectCameraBtn" class="secondary-btn">Connect Local Camera</button>
+          <button id="logoutBtn" class="primary-btn small-btn">Log out</button>
+        </div>
+      </header>
+
+      <section class="summary-grid">
+        <article><span>Online Cameras</span><strong>12 / 12</strong></article>
+        <article><span>Active Alerts</span><strong>2</strong></article>
+        <article><span>Storage Used</span><strong>68%</strong></article>
+        <article><span>Record Mode</span><strong>Continuous</strong></article>
+      </section>
+
+      <section class="camera-grid">
+        <article class="camera-card featured-camera">
+          <div class="camera-card-header">
+            <div>
+              <h3>CAM 01 — Reception</h3>
+              <p>1080p • Main entrance</p>
+            </div>
+            <span class="live-badge">LIVE</span>
+          </div>
+
+          <div class="camera-frame primary-frame">
+            <video id="cameraFeed" autoplay playsinline muted></video>
+            <div id="cameraPlaceholder" class="camera-placeholder">
+              <div class="scan-lines"></div>
+              <div class="placeholder-content">
+                <h4>Camera channel ready</h4>
+                <p>Connect the local device camera to simulate the live CCTV stream.</p>
+              </div>
+            </div>
+            <div class="frame-meta">
+              <span id="clock">--</span>
+              <span>REC</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="camera-card">
+          <div class="camera-card-header"><h3>CAM 02 — Corridor A</h3><span>Recording</span></div>
+          <div class="camera-frame simulated corridor"></div>
+        </article>
+
+        <article class="camera-card">
+          <div class="camera-card-header"><h3>CAM 03 — Loading Dock</h3><span>Motion</span></div>
+          <div class="camera-frame simulated dock"></div>
+        </article>
+
+        <article class="camera-card">
+          <div class="camera-card-header"><h3>CAM 04 — Server Room</h3><span>Recording</span></div>
+          <div class="camera-frame simulated server"></div>
+        </article>
+      </section>
+
+      <section class="panel-grid">
+        <article class="info-panel">
+          <div class="panel-title"><h3>Recent Events</h3><span>Last 30 minutes</span></div>
+          <ul class="event-list">
+            <li><strong>09:42:18</strong> Motion detected — Loading Dock</li>
+            <li><strong>09:38:52</strong> Camera connected — Reception</li>
+            <li><strong>09:35:09</strong> Storage sync completed</li>
+            <li><strong>09:29:15</strong> User login — Administrator</li>
+          </ul>
+        </article>
+
+        <article class="info-panel">
+          <div class="panel-title"><h3>Device Information</h3><span>Unit CS-4100</span></div>
+          <dl class="device-info-grid">
+            <div><dt>Model</dt><dd>SentriCam CS-4100</dd></div>
+            <div><dt>Firmware</dt><dd>4.8.12</dd></div>
+            <div><dt>Storage</dt><dd>4 TB RAID-1</dd></div>
+            <div><dt>Network</dt><dd>Stable</dd></div>
+          </dl>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/dashboard.js"></script>
+</body>
+</html>
